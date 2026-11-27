@@ -112,7 +112,7 @@ function getCurrentDateTimeForOneMap() {
 }
 
 
-const localStorageToken = localStorage.getItem('oneMapToken');
+
 //Calculate Transit Distance
 async function getDistance(startLat, startLng, endLat, endLng) {
    const { date, time } = getCurrentDateTimeForOneMap();
@@ -123,7 +123,7 @@ async function getDistance(startLat, startLng, endLat, endLng) {
    try {
       const res = await retryFetch(url, {
          headers: {
-            'Authorization': localStorageToken
+            'Authorization': globalToken
          }
       });
 
@@ -159,7 +159,7 @@ async function getDrivingDistance(startLat, startLng, endLat, endLng) {
    try {
       const res = await retryFetch(url, {
          headers: {
-            'Authorization': localStorageToken
+            'Authorization': globalToken
          }
       });
 

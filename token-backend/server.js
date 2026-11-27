@@ -5,11 +5,9 @@ const dotenv = require('dotenv');
 const cors = require('cors');
 
 dotenv.config();
-console.log('✅ Loaded EMAIL:', process.env.ONEMAP_EMAIL);
-console.log('✅ Loaded PASSWORD:', process.env.ONEMAP_PASSWORD);
 
 const app = express();
-const PORT = 3001 || process.env.PORT;
+const PORT = process.env.PORT || 3001;
 
 app.use(cors());
 app.use(express.json());
