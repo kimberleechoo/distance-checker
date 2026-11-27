@@ -89,7 +89,9 @@ function handleFile(e){
 
 //get each postal code coordinates
 async function getCoordinates(postalCode) {
-   const res = await retryFetch(`https://www.onemap.gov.sg/api/common/elastic/search?searchVal=${postalCode}&returnGeom=Y&getAddrDetails=Y`);
+   const res = await retryFetch(`https://www.onemap.gov.sg/api/common/elastic/search?searchVal=${postalCode}&returnGeom=Y&getAddrDetails=Y`, {
+      headers: { 'Authorization': globalToken }
+   });
    const data = await res.json();
    const first = data.results?.[0];
    if (!first || !first.LATITUDE || !first.LONGITUDE) {
